@@ -145,9 +145,12 @@ function render(list){
  </div>
  <p class="route">${esc(r.from)} → ${esc(r.to)}</p>
  <div class="meta">📅 ${esc(formatDate(r.date))} · 🕒 ${esc(r.time)}<br>
+ 
  💺 Свободни места: ${esc(r.seats)}<br>
  👤 Шофьор: ${esc(r.driver || "Спътник")}</div>
+ <button class="primary" onclick="bookRide('${esc(r.id)}')">Резервирай</button>
  </article>`).join("");
+
 }
 
 
