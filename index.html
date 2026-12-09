@@ -236,6 +236,41 @@ render(rides);
     SUPABASE_PUBLISHABLE_KEY
   );
 </script>
+ 
+<script>
+(async function () {
+  try {
+    const { data, error } = await window.sputnikDB
+      .from("rides")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("Грешка при зареждане:", error.message);
+      return;
+    }
+
+    const sharedRides = data.map(r => ({
+      id: r.id,
+      from: r.origin,
+      to: r.destination,
+      date: r.departure_date,
+      time: r.departure_time
+        ? r.departure_time.slice(0, 5)
+        : "",
+      seats: r.seats,
+      price: r.price,
+      driver: "Шофьор"
+    }));
+
+    rides = sharedRides.concat(rides);
+    render(rides);
+  } catch (e) {
+    console.error("Грешка:", e);
+  }
+})();
+</script>
+
 <section id="sputnik-account" style="max-width:480px;margin:30px auto;padding:20px;border:1px solid #ddd;border-radius:16px;font-family:Arial,sans-serif">
   <h2>Твоят профил в Спътник</h2>
   <p>Влез или се регистрирай, за да планираш пътувания.</p>
