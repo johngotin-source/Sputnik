@@ -150,15 +150,24 @@ function render(list){
  </article>`).join("");
 }
 
+
 function searchRides(){
  const from=document.getElementById("from").value.trim().toLocaleLowerCase("bg");
  const to=document.getElementById("to").value.trim().toLocaleLowerCase("bg");
+ const date=document.getElementById("searchDate").value;
+
  render(rides.filter(r=>
- (!from || r.from.toLocaleLowerCase("bg").includes(from)) &&
- (!to || r.to.toLocaleLowerCase("bg").includes(to))
+  (!from || r.from.toLocaleLowerCase("bg").includes(from)) &&
+  (!to || r.to.toLocaleLowerCase("bg").includes(to)) &&
+  (!date || r.date === date)
  ));
- document.getElementById("rides").scrollIntoView({behavior:"smooth",block:"start"});
+
+ document.getElementById("rides").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
 }
+
 
 function showAll(){render(rides)}
 
