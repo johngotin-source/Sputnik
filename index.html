@@ -169,6 +169,97 @@ img {
   }
 }
 
+/* ГОЛЯМ БАНЕР НА СПЪТНИК */
+header {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+header nav {
+  padding: 18px 22px;
+}
+
+.logo {
+  color: #1d4ed8;
+  font-size: 1.65rem;
+  font-weight: 850;
+}
+
+.tag {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  padding: 36px 28px;
+  margin: 20px auto 28px;
+  max-width: 1100px;
+  box-sizing: border-box;
+  border-radius: 26px;
+  color: white;
+  background:
+    linear-gradient(90deg, rgba(8, 28, 62, 0.88), rgba(8, 28, 62, 0.25)),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85")
+    center / cover no-repeat;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.hero h1 {
+  color: #ffffff;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.08;
+  margin: 22px 0 16px;
+}
+
+.hero p {
+  color: #f1f5f9;
+  font-size: 1.08rem;
+  max-width: 540px;
+  line-height: 1.7;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 14px 22px;
+  background: #ffffff;
+  color: #1d4ed8;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 800;
+}
+
+.hero-button:hover {
+  background: #dbeafe;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 360px;
+    padding: 25px 20px;
+    margin: 14px 10px 24px;
+    border-radius: 20px;
+  }
+}
+
 </style>
 </head>
 <body>
