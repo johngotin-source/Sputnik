@@ -260,6 +260,92 @@ header nav {
   }
 }
 
+/* КАРТИ С ДЕСТИНАЦИИ */
+.destinations {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 10px 22px 25px;
+  box-sizing: border-box;
+}
+
+.destinations-heading {
+  margin-bottom: 20px;
+}
+
+.section-label {
+  color: #2563eb;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.destinations-heading h2 {
+  margin: 10px 0;
+}
+
+.destinations-heading p {
+  color: #64748b;
+  margin-top: 0;
+}
+
+.destination-slider {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 5px 2px 18px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.destination-card {
+  flex: 0 0 245px;
+  height: 300px;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 20px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  text-decoration: none;
+  color: #ffffff;
+  scroll-snap-align: start;
+  box-shadow: 0 8px 24px rgba(16,35,68,.12);
+  transition: transform .2s;
+}
+
+.destination-card:active {
+  transform: scale(.98);
+}
+
+.destination-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px;
+  color: #ffffff;
+}
+
+.destination-info strong {
+  font-size: 1.45rem;
+}
+
+.destination-info small {
+  font-size: .9rem;
+  color: #f1f5f9;
+}
+
+@media (max-width: 600px) {
+  .destinations {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .destination-card {
+    flex-basis: 78%;
+    height: 270px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -283,6 +369,51 @@ header nav {
     <a class="hero-button" href="#search">Открий пътуване →</a>
   </div>
 </section>
+  
+<section class="destinations">
+  <div class="destinations-heading">
+    <div>
+      <span class="section-label">ИЗБЕРИ ПОСОКА</span>
+      <h2>Къде ще те отведе пътят?</h2>
+      <p>Открий следващото си приключение.</p>
+    </div>
+  </div>
+
+  <div class="destination-slider">
+    <a class="destination-card" href="#search"
+       style="background-image:linear-gradient(0deg,rgba(8,28,62,.85),transparent 75%),url('https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=700&q=80')">
+      <span class="destination-info">
+        <strong>София</strong>
+        <small>Градски приключения</small>
+      </span>
+    </a>
+
+    <a class="destination-card" href="#search"
+       style="background-image:linear-gradient(0deg,rgba(8,28,62,.85),transparent 75%),url('https://images.unsplash.com/photo-1603565816030-6b389eeb23cb?auto=format&fit=crop&w=700&q=80')">
+      <span class="destination-info">
+        <strong>Пловдив</strong>
+        <small>История и култура</small>
+      </span>
+    </a>
+
+    <a class="destination-card" href="#search"
+       style="background-image:linear-gradient(0deg,rgba(8,28,62,.85),transparent 75%),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=700&q=80')">
+      <span class="destination-info">
+        <strong>Черноморието</strong>
+        <small>Море и свобода</small>
+      </span>
+    </a>
+
+    <a class="destination-card" href="#search"
+       style="background-image:linear-gradient(0deg,rgba(8,28,62,.85),transparent 75%),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=700&q=80')">
+      <span class="destination-info">
+        <strong>Планините</strong>
+        <small>Свеж въздух и природа</small>
+      </span>
+    </a>
+  </div>
+</section>
+
 </main>
 
 
