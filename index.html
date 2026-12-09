@@ -154,6 +154,42 @@ function render(list){
 }
 
 
+async function bookRide(rideId) {
+  const db = window.sputnikDB;
+
+  if (!db) {
+    alert("Връзката с базата данни не е готова.");
+    return;
+  }
+
+  const { data: { user }, error: userError } =
+    await db.auth.getUser();
+
+  if (userError || !user) {
+    alert("Моля, влез в профила си, за да резервираш.");
+    return;
+  }
+
+  const ride = rides.find(r => String(r.id) === String(rideId));
+
+  if (!ride) {
+    alert("Пътуването не беше намерено.");
+    return;
+  }
+
+  if (String(ride.driver_id || "") === String(user.id)) {
+    alert("Не можеш да резервираш собствената си обява.");
+    return;
+  }
+
+  if (Number(ride.seats) < 1) {
+    alert("Няма свободни места.");
+    return;
+  }
+
+  alert("Проверката е успешна. Следва да добавим сигурното записване на резервацията.");
+}
+
 function searchRides(){
  const from=document.getElementById("from").value.trim().toLocaleLowerCase("bg");
  const to=document.getElementById("to").value.trim().toLocaleLowerCase("bg");
