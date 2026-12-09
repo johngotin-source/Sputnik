@@ -302,6 +302,7 @@ render(rides);
 
     const sharedRides = data.map(r => ({
       id: r.id,
+     driver_id: r.driver_id,
       from: r.origin,
       to: r.destination,
       date: r.departure_date,
