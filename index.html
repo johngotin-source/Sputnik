@@ -154,6 +154,7 @@ function render(list){
 }
 
 
+
 async function bookRide(rideId) {
   const db = window.sputnikDB;
 
@@ -170,10 +171,12 @@ async function bookRide(rideId) {
     return;
   }
 
-  const ride = rides.find(r => String(r.id) === String(rideId));
+  const ride = rides.find(
+    r => String(r.id) === String(rideId)
+  );
 
-  if (!ride) {
-    alert("Пътуването не беше намерено.");
+  if (!ride || !Number.isInteger(Number(ride.id))) {
+    alert("Тази обява не може да бъде резервирана.");
     return;
   }
 
@@ -182,24 +185,26 @@ async function bookRide(rideId) {
     return;
   }
 
-  if (Number(ride.seats) < 1) {
-    alert("Няма свободни места.");
+  const { data, error } = await db.rpc("request_booking", {
+    p_ride_id: Number(ride.id),
+    p_seats: 1
+  });
+
+  if (error) {
+    alert("Резервацията не беше създадена: " + error.message);
     return;
   }
 
-  alert("Проверката е успешна. Следва да добавим сигурното записване на резервацията.");
+  ride.seats = Math.max(0, Number(ride.seats) - 1);
+  render(rides);
+
+  alert(
+    "Заявката за резервация е изпратена успешно! " +
+    "Резервация № " + data +
+    ". Плащането все още не е извършено."
+  );
 }
 
-function searchRides(){
- const from=document.getElementById("from").value.trim().toLocaleLowerCase("bg");
- const to=document.getElementById("to").value.trim().toLocaleLowerCase("bg");
- const date=document.getElementById("searchDate").value;
-
- render(rides.filter(r=>
-  (!from || r.from.toLocaleLowerCase("bg").includes(from)) &&
-  (!to || r.to.toLocaleLowerCase("bg").includes(to)) &&
-  (!date || r.date === date)
- ));
 
  document.getElementById("rides").scrollIntoView({
   behavior:"smooth",
