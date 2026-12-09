@@ -160,29 +160,67 @@ function searchRides(){
 
 function showAll(){render(rides)}
 
-document.getElementById("rideForm").addEventListener("submit",function(e){
- e.preventDefault();
- const ride={
-  from:document.getElementById("driverFrom").value.trim(),
-  to:document.getElementById("driverTo").value.trim(),
-  date:document.getElementById("date").value,
-  time:document.getElementById("time").value,
-  seats:Number(document.getElementById("seats").value),
-  price:Number(document.getElementById("price").value),
-  driver:"Нова обява"
- };
- rides.unshift(ride);
- try {
-  const saved=JSON.parse(localStorage.getItem("sputnikRides") || "[]");
-  saved.unshift(ride);
-  localStorage.setItem("sputnikRides",JSON.stringify(saved));
- } catch(e) {}
- render(rides);
- this.reset();
- document.getElementById("seats").value=3;
- document.getElementById("price").value=15;
- document.getElementById("rides").scrollIntoView({behavior:"smooth"});
- alert("Обявата е добавена в тази демонстрация!");
+
+document.getElementById("rideForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const db = window.sputnikDB;
+  const form = this;
+
+  if (!db) {
+    alert("Връзката с базата данни не е готова.");
+    return;
+  }
+
+  const { data: { user }, error: userError } =
+    await db.auth.getUser();
+
+  if (userError || !user) {
+    alert("Моля, влез в профила си, преди да публикуваш обява.");
+    return;
+  }
+
+  const ride = {
+    from: document.getElementById("driverFrom").value.trim(),
+    to: document.getElementById("driverTo").value.trim(),
+    date: document.getElementById("date").value,
+    time: document.getElementById("time").value,
+    seats: Number(document.getElementById("seats").value),
+    price: Number(document.getElementById("price").value),
+    driver: user.email || "Шофьор"
+  };
+
+  const { data, error } = await db
+    .from("rides")
+    .insert({
+      driver_id: user.id,
+      origin: ride.from,
+      destination: ride.to,
+      departure_date: ride.date,
+      departure_time: ride.time || null,
+      seats: ride.seats,
+      price: ride.price
+    })
+    .select()
+    .single();
+
+  if (error) {
+    alert("Обявата не беше публикувана: " + error.message);
+    return;
+  }
+
+  ride.id = data.id;
+  rides.unshift(ride);
+  render(rides);
+
+  form.reset();
+  document.getElementById("seats").value = 3;
+  document.getElementById("price").value = 15;
+  document.getElementById("rides").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  alert("Обявата е публикувана успешно!");
 });
 
 render(rides);
