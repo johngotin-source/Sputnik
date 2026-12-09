@@ -91,7 +91,7 @@ footer{text-align:center;color:#718278;font-size:13px;padding:30px 12px}
 <input id="seats" type="number" min="1" max="8" value="3" required>
 </div>
 <div>
-<label for="price">Цена на човек (лв.)</label>
+<label for="price">Цена на човек (€)</label>
 <input id="price" type="number" min="0" max="1000" value="15" required>
 </div>
 </div>
@@ -139,7 +139,7 @@ function render(list){
  <article class="card">
  <div class="row">
  <span class="pill">🚗 Споделено пътуване</span>
- <span class="price">${esc(r.price)} лв.</span>
+ <span class="price">${esc(r.price)} €</span>
  </div>
  <p class="route">${esc(r.from)} → ${esc(r.to)}</p>
  <div class="meta">📅 ${esc(formatDate(r.date))} · 🕒 ${esc(r.time)}<br>
