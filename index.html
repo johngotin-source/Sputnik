@@ -206,6 +206,33 @@ async function bookRide(rideId) {
 }
 
 
+async function cancelBooking(bookingId) {
+  const db = window.sputnikDB;
+
+  if (!db) {
+    alert("Връзката с базата данни не е готова.");
+    return;
+  }
+
+  const confirmed = confirm(
+    "Сигурен ли си, че искаш да отмениш резервацията?"
+  );
+
+  if (!confirmed) return;
+
+  const { error } = await db.rpc("cancel_booking", {
+    p_booking_id: bookingId
+  });
+
+  if (error) {
+    alert("Резервацията не беше отменена: " + error.message);
+    return;
+  }
+
+  alert("Резервацията е отменена и местата са върнати.");
+  location.reload();
+}
+
  
 
 function showAll(){render(rides)}
