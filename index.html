@@ -187,6 +187,18 @@ document.getElementById("rideForm").addEventListener("submit",function(e){
 
 render(rides);
 </script>
+ 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://zelhbwqlafdddukcafeb.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_yagGgPGmjguOfKFJs4ju0g_Kiqfic8K";
+
+  window.sputnikDB = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+</script>
+
 </body>
 </html>
 
