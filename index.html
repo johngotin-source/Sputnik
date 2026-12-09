@@ -198,7 +198,76 @@ render(rides);
     SUPABASE_PUBLISHABLE_KEY
   );
 </script>
+<section id="sputnik-account" style="max-width:480px;margin:30px auto;padding:20px;border:1px solid #ddd;border-radius:16px;font-family:Arial,sans-serif">
+  <h2>Твоят профил в Спътник</h2>
+  <p>Влез или се регистрирай, за да планираш пътувания.</p>
 
+  <form id="sputnik-signup">
+    <h3>Регистрация</h3>
+    <input id="sputnik-email" type="email" placeholder="Имейл адрес" required style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+    <input id="sputnik-password" type="password" placeholder="Парола (поне 6 знака)" minlength="6" required style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+    <button type="submit" style="padding:12px 18px">Регистрирай ме</button>
+  </form>
+
+  <form id="sputnik-login" style="margin-top:24px">
+    <h3>Вход</h3>
+    <input id="sputnik-login-email" type="email" placeholder="Имейл адрес" required style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+    <input id="sputnik-login-password" type="password" placeholder="Парола" required style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+    <button type="submit" style="padding:12px 18px">Вход</button>
+  </form>
+
+  <p id="sputnik-auth-message" role="status"></p>
+  <button id="sputnik-logout" type="button" hidden>Изход</button>
+</section>
+
+<script>
+(function () {
+  const db = window.sputnikDB;
+  const message = document.getElementById("sputnik-auth-message");
+  const logout = document.getElementById("sputnik-logout");
+
+  if (!db) {
+    message.textContent = "Връзката с базата данни не е готова.";
+    return;
+  }
+
+  document.getElementById("sputnik-signup").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    message.textContent = "Регистрация...";
+    const email = document.getElementById("sputnik-email").value.trim();
+    const password = document.getElementById("sputnik-password").value;
+    const { error } = await db.auth.signUp({ email, password });
+    message.textContent = error
+      ? "Грешка: " + error.message
+      : "Регистрацията е изпратена. Ако се изисква потвърждение, провери имейла си.";
+  });
+
+  document.getElementById("sputnik-login").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    message.textContent = "Влизане...";
+    const email = document.getElementById("sputnik-login-email").value.trim();
+    const password = document.getElementById("sputnik-login-password").value;
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    message.textContent = error
+      ? "Грешка: " + error.message
+      : "Успешно влизане в Спътник!";
+    if (!error) logout.hidden = false;
+  });
+
+  logout.addEventListener("click", async function () {
+    const { error } = await db.auth.signOut();
+    message.textContent = error ? error.message : "Излезе от профила си.";
+    logout.hidden = true;
+  });
+
+  db.auth.getSession().then(({ data }) => {
+    if (data.session) {
+      message.textContent = "Вече си влязъл в Спътник.";
+      logout.hidden = false;
+    }
+  });
+})();
+</script>
 </body>
 </html>
 
