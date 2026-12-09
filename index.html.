@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#126b50">
+  <title>Спътник — пътуваме заедно</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f3f7f4;
+      color: #18372b;
+    }
+    header {
+      background: #126b50;
+      color: white;
+      padding: 25px 20px 30px;
+      border-radius: 0 0 26px 26px;
+    }
+    .logo { font-size: 28px; font-weight: 800; }
+    .tagline { margin-top: 6px; color: #d7f3e5; }
+    main { padding: 20px 16px; max-width: 600px; margin: auto; }
+    h2 { font-size: 21px; }
+    .panel, .trip {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 3px 14px #18372b0b;
+    }
+    label { display: block; font-size: 13px; margin: 12px 0 6px; }
+    input, select {
+      width: 100%; padding: 13px; border: 1px solid #d5e2d9;
+      border-radius: 11px; font-size: 16px; background: white;
+    }
+    button {
+      width: 100%; padding: 14px; margin-top: 14px;
+      border: 0; border-radius: 12px; background: #126b50;
+      color: white; font-size: 16px; font-weight: 700;
+    }
+    .secondary { background: #e2f2e8; color: #126b50; }
+    .trip h3 { margin: 0 0 10px; }
+    .muted { color: #65796e; font-size: 13px; }
+    .price { color: #126b50; font-size: 21px; font-weight: 800; }
+    .tag {
+      display: inline-block; padding: 5px 9px; border-radius: 8px;
+      background: #fff1d2; color: #805a13; font-size: 12px;
+    }
+    .hidden { display: none; }
+    footer { text-align: center; padding: 25px; color: #65796e; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🍀 Спътник</div>
+    <div class="tagline">Пътуваме заедно. Споделяме пътя.</div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Къде искаш да пътуваш?</h2>
+      <form id="searchForm">
+        <label for="from">От град</label>
+        <input id="from" placeholder="Напр. София" required>
+        <label for="to">До град</label>
+        <input id="to" placeholder="Напр. Пловдив" required>
+        <label for="date">Дата</label>
+        <input id="date" type="date" required>
+        <label for="seats">Пътници</label>
+        <select id="seats">
+          <option value="1">1 пътник</option>
+          <option value="2">2 пътници</option>
+          <option value="3">3 пътници</option>
+          <option value="4">4 пътници</option>
+        </select>
+        <button type="submit">Търси пътуване</button>
+      </form>
+      <button class="secondary" id="showAll" type="button">Покажи всички примерни обяви</button>
+    </section>
+
+    <section id="results">
+      <h2>Примерни пътувания</h2>
+      <p class="muted">Това са демонстрационни обяви, не реални предложения.</p>
+      <div id="trips"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Предложи пътуване</h2>
+      <form id="publishForm">
+        <label for="driverFrom">От град</label>
+        <input id="driverFrom" required placeholder="Начален град">
+        <label for="driverTo">До град</label>
+        <input id="driverTo" required placeholder="Краен град">
+        <label for="driverDate">Дата</label>
+        <input id="driverDate" type="date" required>
+        <label for="time">Час на тръгване</label>
+        <input id="time" type="time" required>
+        <label for="price">Цена на човек (лв.)</label>
+        <input id="price" type="number" min="0" step="0.5" required placeholder="Напр. 15">
+        <label for="availableSeats">Свободни места</label>
+        <select id="availableSeats">
+          <option value="1">1 място</option>
+          <option value="2">2 места</option>
+          <option value="3">3 места</option>
+          <option value="4">4 места</option>
+        </select>
+        <button type="submit">Добави демонстрационна обява</button>
+      </form>
+      <p class="muted">Обявите се запазват само в този браузър. Другите хора още не могат да ги виждат.</p>
+    </section>
+  </main>
+
+  <footer>Спътник © 2026 · Демонстрационна версия</footer>
+
+  <script>
+    const examples = [
+      {from:"София",to:"Пловдив",date:"",time:"09:00",price:15,seats:3},
+      {from:"Пловдив",to:"Бургас",date:"",time:"10:30",price:25,seats:2},
+      {from:"София",to:"Велико Търново",date:"",time:"08:00",price:20,seats:3}
+    ];
+    let trips = examples.map(t => ({...t, demo:true}));
+    const $ = id => document.getElementById(id);
+    function render(list) {
+      $("trips").innerHTML = "";
+      if (!list.length) {
+        $("trips").innerHTML = "<p>Няма съвпадащи примерни обяви.</p>";
+        return;
+      }
+      list.forEach(t => {
+        const card = document.createElement("article");
+        card.className = "trip";
+        const title = document.createElement("h3");
+        title.textContent = t.from + " → " + t.to;
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = t.demo ? "Демонстрация" : "Локална тестова обява";
+        const details = document.createElement("p");
+        details.textContent = (t.date || "Дата не е зададена") + " · " + t.time + " ч. · " + t.seats + " свободни места";
+        const price = document.createElement("div");
+        price.className = "price";
+        price.textContent = t.price + " лв. / човек";
+        card.append(title, tag, details, price);
+        $("trips").append(card);
+      });
+    }
+    $("searchForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const from = $("from").value.trim().toLocaleLowerCase("bg");
+      const to = $("to").value.trim().toLocaleLowerCase("bg");
+      const date = $("date").value;
+      const seats = Number($("seats").value);
+      const found = trips.filter(t =>
+        t.from.toLocaleLowerCase("bg").includes(from) &&
+        t.to.toLocaleLowerCase("bg").includes(to) &&
+        (!date || !t.date || t.date === date) &&
+        t.seats >= seats
+      );
+      render(found);
+      $("results").scrollIntoView({behavior:"smooth"});
+    });
+    $("showAll").addEventListener("click", () => render(trips));
+    $("publishForm").addEventListener("submit", e => {
+      e.preventDefault();
+      trips.unshift({
+        from:$("driverFrom").value.trim(),
+        to:$("driverTo").value.trim(),
+        date:$("driverDate").value,
+        time:$("time").value,
+        price:Number($("price").value),
+        seats:Number($("availableSeats").value),
+        demo:false
+      });
+      render(trips);
+      $("publishForm").reset();
+      $("results").scrollIntoView({behavior:"smooth"});
+      alert("Тестовата обява е добавена в тази страница.");
+    });
+    render(trips);
+  </script>
+</body>
+</html>
