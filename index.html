@@ -356,6 +356,84 @@ render(rides);
 })();
 </script>
 
+<script>
+async function loadMyBookings() {
+  const db = window.sputnikDB;
+  const message = document.getElementById("bookingMessage");
+  const list = document.getElementById("bookingList");
+
+  if (!db || !message || !list) return;
+
+  const { data: { user }, error: authError } =
+    await db.auth.getUser();
+
+  if (authError || !user) {
+    message.textContent =
+      "Влез в профила си, за да виждаш резервациите си.";
+    list.replaceChildren();
+    return;
+  }
+
+  const { data, error } = await db
+    .from("bookings")
+    .select("id, ride_id, seats, total_amount, status, payment_status")
+    .eq("passenger_id", user.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    message.textContent =
+      "Не успяхме да заредим резервациите.";
+    console.error(error.message);
+    return;
+  }
+
+  list.replaceChildren();
+
+  if (!data || data.length === 0) {
+    message.textContent = "Все още нямаш резервации.";
+    return;
+  }
+
+  message.textContent = "Твоите резервации:";
+
+  data.forEach(booking => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Резервация: " + booking.id +
+      " · Пътуване № " + booking.ride_id +
+      " · Места: " + booking.seats +
+      " · Сума: " + booking.total_amount + " €" +
+      " · Статус: " + booking.status +
+      " · Плащане: " + booking.payment_status;
+
+    card.appendChild(details);
+
+    if (
+      booking.status === "pending" &&
+      booking.payment_status === "pending"
+    ) {
+      const button = document.createElement("button");
+      button.className = "secondary";
+      button.textContent = "Откажи резервацията";
+
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        await cancelBooking(booking.id);
+      });
+
+      card.appendChild(button);
+    }
+
+    list.appendChild(card);
+  });
+}
+
+loadMyBookings();
+</script>
+
 <section id="sputnik-account" style="max-width:480px;margin:30px auto;padding:20px;border:1px solid #ddd;border-radius:16px;font-family:Arial,sans-serif">
   <h2>Твоят профил в Спътник</h2>
   <p>Влез или се регистрирай, за да планираш пътувания.</p>
